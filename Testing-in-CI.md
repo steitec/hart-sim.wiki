@@ -54,6 +54,32 @@ jobs:
       - run: pytest
 ```
 
+## As a service container
+
+For a job that tests something other than Python, run the published image next to it. GitHub Actions waits until the
+image reports healthy, so no `sleep` is needed. Pin the version.
+
+```yaml
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      hart:
+        image: ghcr.io/steitec/hart-sim:0.1.1
+        ports:
+          - 5094:5094                # HART-IP over TCP
+          - 5094:5094/udp            # HART-IP over UDP
+          - 127.0.0.1:5095:5095      # control channel, no authentication
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./run-my-system-tests   # connects to 127.0.0.1:5094
+```
+
+The default bench has `PT-101` at polling address 1 and `TT-201` at polling address 2. If the job itself runs in a
+container, leave out `ports` and connect to the host name `hart` instead. Service containers start before
+`actions/checkout`, so they cannot mount a bench file from your repository; to use your own, start the image with
+`docker run -d -v "$PWD/bench.yaml:/bench/bench.yaml" ...` in a step after the checkout.
+
 ## As a background process
 
 For tests in another language, or a system test against a built application:
