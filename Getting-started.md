@@ -8,7 +8,7 @@ hart-sim --version
 ```
 
 ```text
-hart-sim 0.1.0
+hart-sim 0.1.1
 ```
 
 ## Run a bench
@@ -30,6 +30,18 @@ hart-sim: 2 devices on HART-IP 127.0.0.1:5094 (tcp+udp), control on 127.0.0.1:50
 ```
 
 Leave it running and use a second terminal. For a single device, `hart-sim serve pressure` is enough.
+
+### Or with Docker
+
+The image runs the same two devices without a local Python, with no bench file needed:
+
+```bash
+docker run --rm --name sim -p 5094:5094 -p 5094:5094/udp -p 127.0.0.1:5095:5095 ghcr.io/steitec/hart-sim
+```
+
+The commands below work against it as they are if `hart-sim` is installed. Without it, run them inside the
+container, for example `docker exec sim hart-sim poll`. The control channel has no authentication, hence `127.0.0.1:`
+in front of it. For CI, see [Testing in CI](Testing-in-CI).
 
 ## Talk to it
 
