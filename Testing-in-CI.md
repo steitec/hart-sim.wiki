@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       hart:
-        image: ghcr.io/steitec/hart-sim:0.1.1
+        image: ghcr.io/steitec/hart-sim:0.1.2
         ports:
           - 5094:5094                # HART-IP over TCP
           - 5094:5094/udp            # HART-IP over UDP

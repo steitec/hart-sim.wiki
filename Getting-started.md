@@ -8,7 +8,7 @@ hart-sim --version
 ```
 
 ```text
-hart-sim 0.1.1
+hart-sim 0.1.2
 ```
 
 ## Run a bench
