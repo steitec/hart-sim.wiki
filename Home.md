@@ -19,6 +19,7 @@ gateways without devices, a HART modem or a commercial simulator, also in CI.
 | change a device or write your own | [[Device profiles]] |
 | use it in pytest and CI pipelines | [[Testing in CI]] |
 | check that your code copes with misbehaving devices | [[Fault injection recipes]] |
+| receive values the device sends on its own | [[Burst mode]] |
 | find out why something does not answer | [[Troubleshooting]] |
 
 The [README](https://github.com/steitec/hart-sim#readme) is the complete reference: all commands, the profile
@@ -29,10 +30,10 @@ format, the control channel, the limitations. This wiki adds walkthroughs and ba
 | | |
 |---|---|
 | Install | `pip install hart-sim` (Python 3.10+, only dependency PyYAML) |
-| Transport | HART-IP version 1 over TCP and UDP, port 5094; control channel on 5095 |
-| Commands | HART revision 7 universal and common practice: 0-3, 6-9, 11-22, 33-38, 40-42, 44-46, 48, 59 |
+| Transport | HART-IP version 1 over TCP and UDP (IPv4 and IPv6), port 5094, bursts as Publish messages; control channel on 5095 |
+| Commands | HART revision 7 universal and common practice: 0-3, 6-9, 11-22, 33-38, 40-42, 44-46, 48, 59, burst mode 103-105 and 107-109; HART-IP subscriptions 532/533 |
 | Profiles | `pressure`, `temperature`, and your own in YAML |
-| Faults | `no_response`, `delay`, `busy`, `comm_error`, `sensor_failure`, `saturate`, `cold_start`, `more_status`, `drift`, `write_protect` |
+| Faults | `no_response`, `delay`, `busy`, `comm_error`, `sensor_failure`, `saturate`, `cold_start`, `more_status`, `drift`, `write_protect`, `burst_stop` |
 | Tested on | Linux, Windows, macOS; decoded frames checked with Wireshark |
 | License | MIT |
 
@@ -42,6 +43,6 @@ The two bundled devices are **invented**, with a manufacturer ID that deliberate
 device-specific HART commands are not public, so hart-sim has no profiles after real products.
 
 The byte layouts come from public sources, not from the paid HART specification. hart-sim is not registered with
-FieldComm Group and has not been tested against real HART hosts. There is no serial HART, burst mode, device
-description (DD) or secure connection. If your host disagrees with it, please
+FieldComm Group and has not been tested against real HART hosts. There is no serial HART, event notification,
+device description (DD) or secure connection. If your host disagrees with it, please
 [open an issue](https://github.com/steitec/hart-sim/issues).

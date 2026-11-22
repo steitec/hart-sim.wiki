@@ -1,5 +1,5 @@
 What a host should do when a device misbehaves, and how to provoke it. Every recipe below is a real test against
-hart-sim 0.1.2, using its fixtures and client.
+hart-sim 0.2.0, using its fixtures and client.
 
 ```python
 import pytest

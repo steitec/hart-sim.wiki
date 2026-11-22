@@ -5,6 +5,7 @@
 - [[Device profiles]]
 - [[Testing in CI]]
 - [[Fault injection recipes]]
+- [[Burst mode]]
 - [[Troubleshooting]]
 
 **Links**
