@@ -1,7 +1,7 @@
 In burst mode a device sends a value on its own, again and again, without being polled. Gateways, historians and
 asset management systems often rely on it. hart-sim 0.2 supports it: three burst messages per device (commands
 103-109), delivered over HART-IP as Publish messages to clients that subscribed with command 533. Every recipe
-below is a real test against hart-sim 0.2.0, using its fixtures and client.
+below is a real test against hart-sim 0.2.1, using its fixtures and client.
 
 ```python
 import time
